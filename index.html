@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0095DA" />
+    <title>ADPB Guaxinduba — Aplicativo Oficial</title>
+    <meta
+      name="description"
+      content="Baixe o aplicativo oficial da ADPB Guaxinduba (Android) e acesse o mini-app da Tesouraria para lançamento de Ofertas e Dízimos."
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-bright: #009ce0;
+        --blue-mid: #0074bc;
+        --blue-deep: #023663;
+        --blue-night: #02213e;
+        --ice: #e8f6ff;
+        --card-bg: #f4f8fc;
+        --ink: #0e2238;
+        --ink-soft: #435e78;
+        --green: #0e8a52;
+        --green-hover: #0b7344;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Lexend", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #ffffff;
+        background-color: var(--blue-night);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: rgba(125, 217, 255, 0.32);
+        color: #ffffff;
+      }
+
+      :focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 3px;
+      }
+
+      .page-surface {
+        min-height: 100vh;
+        background:
+          radial-gradient(
+            90% 42% at 50% 4%,
+            rgba(56, 200, 255, 0.42) 0%,
+            rgba(0, 162, 232, 0.16) 44%,
+            rgba(0, 162, 232, 0) 76%
+          ),
+          linear-gradient(
+            180deg,
+            #009ce0 0%,
+            #0079bf 26%,
+            #02477d 62%,
+            #02213e 100%
+          );
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 24px 20px 56px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 24px;
+      }
+
+      .brand-mini {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #ffffff;
+      }
+
+      .brand-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        border: 1px dashed rgba(255, 255, 255, 0.65);
+        background: rgba(2, 38, 71, 0.34);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .brand-text strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+
+      .brand-text span {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        color: var(--ice);
+      }
+
+      .version-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(2, 38, 71, 0.35);
+        color: var(--ice);
+        font-size: 12.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        align-items: center;
+        padding: 12px 0 36px;
+      }
+
+      @media (min-width: 820px) {
+        .hero {
+          grid-template-columns: 1.15fr 0.85fr;
+          gap: 44px;
+          padding: 28px 0 52px;
+        }
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(32px, 5vw, 48px);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        font-weight: 800;
+        text-shadow: 0 3px 16px rgba(1, 22, 46, 0.25);
+      }
+
+      .hero-desc {
+        margin: 16px 0 0;
+        max-width: 52ch;
+        font-size: 16.5px;
+        line-height: 1.6;
+        color: var(--ice);
+      }
+
+      .cta-group {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      @media (min-width: 520px) {
+        .cta-group {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 56px;
+        padding: 0 22px;
+        border-radius: 18px;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: #ffffff;
+        color: #0066a8;
+        box-shadow: 0 14px 28px -10px rgba(1, 22, 46, 0.45);
+      }
+
+      .btn-primary:hover {
+        background: #eef7fe;
+      }
+
+      .btn-treasury {
+        background: var(--green);
+        color: #ffffff;
+        box-shadow: 0 14px 28px -10px rgba(1, 22, 46, 0.45);
+      }
+
+      .btn-treasury:hover {
+        background: var(--green-hover);
+      }
+
+      .hero-meta {
+        margin-top: 14px;
+        font-size: 13px;
+        color: rgba(232, 246, 255, 0.86);
+      }
+
+      /* Mockup fiel do celular */
+      .phone-wrap {
+        display: flex;
+        justify-content: center;
+      }
+
+      .phone-frame {
+        width: 100%;
+        max-width: 300px;
+        border-radius: 34px;
+        padding: 18px 16px 20px;
+        border: 2px solid rgba(255, 255, 255, 0.32);
+        background: linear-gradient(180deg, #009ce0 0%, #0076bc 38%, #023b6c 100%);
+        box-shadow: 0 24px 50px -14px rgba(1, 18, 38, 0.62);
+      }
+
+      .phone-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-top: 6px;
+      }
+
+      .phone-logo {
+        width: 74px;
+        height: 74px;
+        border-radius: 999px;
+        border: 1px dashed rgba(255, 255, 255, 0.65);
+        background: rgba(2, 38, 71, 0.34);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .phone-title {
+        margin: 12px 0 0;
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.05;
+      }
+
+      .phone-sub {
+        margin: 4px 0 0;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        color: var(--ice);
+      }
+
+      .phone-grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+      }
+
+      .phone-tile {
+        background: var(--card-bg);
+        color: var(--ink);
+        border-radius: 15px;
+        padding: 11px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .phone-tile.wide {
+        grid-column: span 2;
+      }
+
+      .phone-tile svg {
+        color: #0082d1;
+      }
+
+      /* Seções */
+      .section {
+        margin-top: 28px;
+      }
+
+      .section-title {
+        margin: 0 0 14px;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .panel-light {
+        background: var(--card-bg);
+        color: var(--ink);
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        padding: 24px;
+        box-shadow: 0 16px 34px -14px rgba(1, 22, 46, 0.45);
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      @media (min-width: 680px) {
+        .features-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .feature-item {
+        background: #ffffff;
+        border: 1px solid #d9e7f3;
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .feature-item h3 {
+        margin: 0;
+        font-size: 16.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .feature-item p {
+        margin: 6px 0 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+
+      .split-cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      @media (min-width: 780px) {
+        .split-cards {
+          grid-template-columns: 1.15fr 0.85fr;
+        }
+      }
+
+      .steps-list {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .steps-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        background: #ffffff;
+        border: 1px solid #d9e7f3;
+        border-radius: 16px;
+        padding: 14px;
+        font-size: 14.5px;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+
+      .step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 10px;
+        background: #e4f2fc;
+        color: #0071b8;
+        font-size: 14px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .treasury-box {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .treasury-box p {
+        margin: 8px 0 0;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+
+      .treasury-note {
+        background: #eefbf3;
+        border: 1px solid #b8e6c9;
+        color: #115e34;
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .release-notes {
+        margin-top: 12px;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        background: #ffffff;
+        border: 1px solid #d9e7f3;
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+
+      footer {
+        margin-top: 38px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        color: rgba(232, 246, 255, 0.8);
+      }
+
+      footer a {
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-surface">
+      <div class="container">
+        <header class="topbar">
+          <a class="brand-mini" href="./">
+            <span class="brand-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v4" />
+                <path d="M10.2 5h3.6" />
+                <path d="M6.5 11.5L12 7l5.5 4.5" />
+                <path d="M7.5 10.8V20h9v-9.2" />
+                <path d="M3.5 14.5L7.5 12v8h-4v-5.5z" />
+                <path d="M20.5 14.5L16.5 12v8h4v-5.5z" />
+                <path d="M10.3 20v-3.5a1.7 1.7 0 0 1 3.4 0V20" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong>ADPB</strong>
+              <span>GUAXINDUBA</span>
+            </span>
+          </a>
+
+          <span class="version-pill" id="version-badge">Versão 1.0.0</span>
+        </header>
+
+        <section class="hero">
+          <div>
+            <h1>O aplicativo da ADPB Guaxinduba na palma da mão.</h1>
+            <p class="hero-desc">
+              Feito sob medida para a rotina pastoral e administrativa da nossa igreja:
+              calendário de cultos, escala de obreiros, leitor de notas fiscais em PDF
+              e controle financeiro integrado com a Tesouraria.
+            </p>
+
+            <div class="cta-group">
+              <a
+                id="apk-download-btn"
+                class="btn btn-primary"
+                href="https://github.com/jonasmikea/ADPB-Guaxinduba/releases/latest/download/adpb-guaxinduba.apk"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Baixar App Android (APK)</span>
+              </a>
+
+              <a class="btn btn-treasury" href="./tesoureiro/">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+                <span>Abrir App da Tesouraria</span>
+              </a>
+            </div>
+
+            <p class="hero-meta" id="release-meta">
+              Android (APK) · Atualização automática avisada dentro do app
+            </p>
+          </div>
+
+          <div class="phone-wrap" aria-hidden="true">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <div class="phone-logo">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v4" />
+                    <path d="M10.2 5h3.6" />
+                    <path d="M6.5 11.5L12 7l5.5 4.5" />
+                    <path d="M7.5 10.8V20h9v-9.2" />
+                    <path d="M3.5 14.5L7.5 12v8h-4v-5.5z" />
+                    <path d="M20.5 14.5L16.5 12v8h4v-5.5z" />
+                    <path d="M10.3 20v-3.5a1.7 1.7 0 0 1 3.4 0V20" />
+                  </svg>
+                </div>
+                <p class="phone-title">ADPB</p>
+                <p class="phone-sub">GUAXINDUBA</p>
+              </div>
+
+              <div class="phone-grid">
+                <div class="phone-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4"/><path d="M10.2 5h3.6"/><path d="M6.5 11.5L12 7l5.5 4.5"/><path d="M7.5 10.8V20h9v-9.2"/></svg>
+                  Cultos
+                </div>
+                <div class="phone-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  Escala
+                </div>
+                <div class="phone-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8.2" r="3.2"/><path d="M3.8 19.2c.4-3.3 2.7-5.2 5.7-5.2s5.3 1.9 5.7 5.2"/><path d="M16.2 7.8a3.2 3.2 0 0 1 0 4.4"/></svg>
+                  Obreiros
+                </div>
+                <div class="phone-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  Financeiro
+                </div>
+                <div class="phone-tile wide">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  Membros
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="panel-light">
+            <h2 class="section-title" style="color: var(--ink)">Recursos do aplicativo</h2>
+            <div class="features-grid">
+              <div class="feature-item">
+                <h3>Cultos e Calendário</h3>
+                <p>
+                  Calendário mensal interativo: toque em qualquer dia para agendar cultos
+                  ou eventos e visualize toda a agenda do mês.
+                </p>
+              </div>
+              <div class="feature-item">
+                <h3>Escala e Obreiros</h3>
+                <p>
+                  Cadastre os obreiros, acompanhe quem está na Direção e na Palavra,
+                  sorteie cultos pendentes e copie a escala pronta para o WhatsApp.
+                </p>
+              </div>
+              <div class="feature-item">
+                <h3>Notas Fiscais em PDF A4</h3>
+                <p>
+                  Leia o QR Code do cupom da Paraíba, salve o DANFE oficial em folha A4
+                  na pasta Documentos/Notas Fiscais e declare nas saídas em 1 toque.
+                </p>
+              </div>
+              <div class="feature-item">
+                <h3>Tesouraria Conectada</h3>
+                <p>
+                  As ofertas e dízimos lançados no mini-app da Tesouraria chegam
+                  automaticamente na tela de Entradas e Saídas do Pastor.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="split-cards">
+            <div class="panel-light">
+              <h2 class="section-title" style="color: var(--ink)">
+                Como instalar no celular Android
+              </h2>
+              <ol class="steps-list">
+                <li>
+                  <span class="step-num">1</span>
+                  <span>
+                    Toque no botão <strong>Baixar App Android (APK)</strong> no topo desta página.
+                  </span>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <span>
+                    Abra o arquivo baixado e toque em <strong>Instalar</strong>. Se o celular
+                    perguntar, permita instalar apps pelo navegador.
+                  </span>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <span>
+                    Pronto! Sempre que houver uma versão nova, o próprio aplicativo vai avisar
+                    na tela inicial para você atualizar com 1 toque.
+                  </span>
+                </li>
+              </ol>
+
+              <div class="release-notes" id="release-notes">
+                <strong>Novidades da versão 1.0.0:</strong> Primeira versão oficial com
+                Cultos, Escala, Obreiros, Financeiro, Notas Fiscais em PDF A4 e
+                sincronização com a Tesouraria.
+              </div>
+            </div>
+
+            <div class="panel-light treasury-box">
+              <div>
+                <h2 class="section-title" style="color: var(--ink)">
+                  App da Tesouraria
+                </h2>
+                <p>
+                  Feito especialmente para ser simples e fácil de usar após o culto:
+                  letras grandes, confirmação de data e lançamento rápido de
+                  <strong>Oferta</strong> e <strong>Dízimo</strong> protegido por PIN.
+                </p>
+                <div class="treasury-note" style="margin-top: 14px">
+                  Não precisa baixar APK: abra no celular do tesoureiro e toque em
+                  <strong>Adicionar à tela inicial</strong> para ficar como aplicativo.
+                </div>
+              </div>
+
+              <a class="btn btn-treasury" href="./tesoureiro/" style="width: 100%">
+                Abrir App da Tesouraria
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          <span>ADPB Guaxinduba · Paraíba</span>
+          <span>
+            <a href="./tesoureiro/">Acesso da Tesouraria</a> ·
+            <a href="https://github.com/jonasmikea/ADPB-Guaxinduba/releases/latest">
+              Histórico de versões
+            </a>
+          </span>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) {
+          return res.ok ? res.json() : null
+        })
+        .then(function (data) {
+          if (!data) return
+          var badge = document.getElementById('version-badge')
+          var btn = document.getElementById('apk-download-btn')
+          var notes = document.getElementById('release-notes')
+          var meta = document.getElementById('release-meta')
+
+          if (badge && data.version) {
+            badge.textContent = 'Versão ' + data.version
+          }
+          if (btn && data.apkUrl) {
+            btn.href = data.apkUrl
+          }
+          if (meta && data.version) {
+            meta.textContent =
+              'Android (APK) · Versão ' +
+              data.version +
+              ' · Atualização automática avisada dentro do app'
+          }
+          if (notes && data.notes) {
+            notes.innerHTML =
+              '<strong>Novidades da versão ' +
+              data.version +
+              ':</strong> ' +
+              data.notes
+          }
+        })
+        .catch(function () {})
+    </script>
+  </body>
+</html>
